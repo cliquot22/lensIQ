@@ -642,10 +642,13 @@ class lensIQ():
             AOVMax, _err = self.calcAOV(sensorWd, FL)
             if AOVMax > AOV:
                 FLLower = [FL, AOVMax]
-            elif FLUpper == 0:
+            elif FLUpper == []:
                 FLUpper = [FL, AOVMax]
 
         # check if AOV is greater than maximum AOV for the lens (not wide angle enough)
+        if FLLower == [] and FLUpper == []:
+            # AOV exceeds all possible values for this lens
+            return 0, 0, 0, lensIQ.ERR_RANGE_MAX
         if FLLower == []:
             # re-calculate to extrapolate focal length
             FLLower = FLUpper
